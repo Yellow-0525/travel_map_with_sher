@@ -1,0 +1,10 @@
+﻿# 交付用的构建产物与调试证据不进仓库
+dist/
+reports/
+_*.py
+_*.png
+_*.html
+_*.txt
+*.tmp
+.DS_Store
+Thumbs.db

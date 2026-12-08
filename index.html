@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅行地图 · 呼伦贝尔 / 乌兰布统 / 长白山 / 南昌 / 浙西皖南</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+  <style>
+  :root{
+    --bg:#f7f5ef; --panel:#ffffff; --ink:#2b2b2b; --muted:#7a7570; --line:#e6e1d8;
+    --accent:#2f8f6b; --water:#cfe3ea; --land:#eef3e6; --land2:#e3ecd8; --stroke:#b9c4ab;
+    --shadow:0 10px 30px rgba(60,50,30,.10);
+  }
+  body[data-theme="ink"]{
+    --bg:#fdfdfb; --panel:#ffffff; --ink:#1d1d1d; --muted:#777; --line:#e2e2e2;
+    --accent:#c0562f; --water:#f4f4f4; --land:#ffffff; --land2:#fafafa; --stroke:#333;
+  }
+  body[data-theme="night"]{
+    --bg:#11161c; --panel:#171d25; --ink:#e8eef5; --muted:#8b97a5; --line:#26303b;
+    --accent:#4ec9a0; --water:#0e1620; --land:#1a232e; --land2:#1f2a36; --stroke:#3b4b5c;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font:14px/1.6 -apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC",sans-serif;
+    overflow:hidden;
+  }
+  #app{display:flex;height:100vh}
+
+  /* ---------- 侧栏 ---------- */
+  #side{
+    width:280px;flex:0 0 280px;background:var(--panel);border-right:1px solid var(--line);
+    padding:18px 16px;overflow-y:auto;
+  }
+  #side h1{font-size:16px;margin:0 0 2px;font-weight:700;letter-spacing:.02em}
+  #side .sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+  .grp{margin-bottom:18px}
+  .grp>.t{font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+  select,input[type=date],input[type=text]{
+    width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;
+    background:var(--panel);color:var(--ink);font-family:inherit;font-size:13px;
+  }
+  .seg{display:flex;gap:6px}
+  .seg button{
+    flex:1;padding:7px 0;font-size:12.5px;border-radius:8px;cursor:pointer;
+    background:transparent;color:var(--muted);border:1px solid var(--line);font-family:inherit;
+  }
+  .seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .layer{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;cursor:pointer}
+  .layer input{accent-color:var(--accent);width:15px;height:15px}
+  .rt{
+    display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);
+    border-radius:10px;margin-bottom:7px;cursor:pointer;background:transparent;
+  }
+  .rt.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .rt .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:0 0 9px}
+  .rt .n{font-size:13px;font-weight:600;line-height:1.35}
+  .rt .m{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .btn{
+    width:100%;padding:9px;border-radius:9px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);cursor:pointer;font-family:inherit;font-size:13px;
+  }
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .foot{font-size:11px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--line);padding-top:10px}
+
+  /* ---------- 搜索 / 列表 ---------- */
+  #q{margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+  .chips button{
+    font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;
+  }
+  .chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .plist{max-height:186px;overflow:auto;border-top:1px dashed var(--line);padding-top:5px;
+    -webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+  .plist .it{display:flex;gap:7px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:12.5px}
+  .plist .it:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .plist .it.on{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+  .plist .tp{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+  .plist .em{color:var(--muted);font-size:12px;padding:8px 6px}
+
+  /* ---------- 移动端菜单 ---------- */
+  #menuBtn{
+    display:none;position:absolute;left:14px;top:14px;z-index:12;width:38px;height:38px;
+    border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    font-size:16px;cursor:pointer;box-shadow:var(--shadow);align-items:center;justify-content:center;
+  }
+
+  /* ---------- 地图 ---------- */
+  #stage{position:relative;flex:1;min-width:0;background:var(--bg);overflow:hidden}
+  #map{width:100%;height:100%;display:block;cursor:grab}
+  #map.drag{cursor:grabbing}
+  .dist{fill:var(--land);stroke:var(--stroke);stroke-width:.6;vector-effect:non-scaling-stroke}
+  .dist:nth-child(even){fill:var(--land2)}
+  .ctx{fill:none;stroke:var(--stroke);stroke-width:.8;stroke-dasharray:4 3;opacity:.55;vector-effect:non-scaling-stroke}
+  .dlab{fill:var(--muted);text-anchor:middle;pointer-events:none;opacity:.85}
+  .poi .dot{stroke:#fff;cursor:pointer;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28))}
+  .poi:hover .dot{filter:drop-shadow(0 0 6px rgba(0,0,0,.55)) brightness(1.12)}
+  .poi text{font-weight:500}
+  /* 标注是否显示由 app.js 的 layoutLabels() 逐点决定（data-pri 高的先放），
+     这里只保留「悬停时强制显示名字」，方便看被挤掉的点叫什么 */
+  .poi:hover text.lab{display:inline !important;font-weight:700}
+  .poi .hit{fill:transparent;stroke:none}
+  #panel .hlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  #panel .hbtn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;
+    padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;
+    color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer;line-height:1.3}
+  #panel .hbtn span{font-size:10.5px;color:var(--muted)}
+  #panel .hbtn:hover{border-color:var(--accent);color:var(--accent)}
+  #gHub .chub{cursor:pointer}
+  #stage{position:relative}
+  #leaf{position:absolute;inset:0;z-index:0;display:none;background:#dfe6e2}
+  #stage.tiles #leaf{display:block}
+  #stage.tiles #map{pointer-events:none}
+  #stage.tiles #map .poi,#stage.tiles #map .cluster,
+  #stage.tiles #map .chub,#stage.tiles #map .hub{pointer-events:auto}
+  #leaf .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.75)}
+  #tileLayer img{position:absolute;display:block;user-select:none}
+  #map{position:relative;z-index:1}
+  #map.tiles{background:transparent}
+  #map.tiles .dist{fill:rgba(255,255,255,.05)}
+  #map.tiles .ctx{fill:none}
+  #tileAttrib{position:absolute;right:12px;bottom:12px;font-size:10.5px;color:#fff;
+    background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px;display:none;z-index:5}
+  .cll{fill:var(--ink);text-anchor:start;pointer-events:none;paint-order:stroke;stroke:var(--bg);font-weight:700}
+  #gPoi.hideLab .poi:hover text{display:inline}
+  .cluster .cl{fill:#c0562f;stroke:#fff;cursor:pointer}
+  .cluster .cln{fill:#fff;text-anchor:middle;pointer-events:none;font-weight:700}
+  .tlegend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--muted)}
+  .tlegend b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .arrow{pointer-events:none}
+  .hub{pointer-events:none}
+  .hub path,.hub rect{pointer-events:auto;cursor:help}
+  .hub:hover path,.hub:hover rect{filter:drop-shadow(0 0 5px rgba(0,0,0,.55)) brightness(1.15)}
+  .hublab{fill:var(--muted);pointer-events:none;paint-order:stroke;stroke:var(--bg)}
+  #gHub.hideHubLab .hublab{display:none}
+  /* 视野外的门户枢纽：贴边标签始终显示，缩小地图时也不隐藏 */
+  .gate{cursor:pointer}
+  .gatelab{fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round}
+  .gate:hover .gatelab{fill:var(--accent)}
+  .hublink{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:.75}
+  .mline{stroke:#d0342c;stroke-dasharray:6 5;fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+  .mlab{fill:#d0342c;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#fff}
+  .poi.sel .dot{fill:#e0a800}
+  .poi text{fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round}
+  .route{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3;opacity:.9;vector-effect:non-scaling-stroke}
+  .route.dash{stroke-dasharray:7 5}
+  .seglab{fill:var(--muted);text-anchor:middle;paint-order:stroke;stroke:var(--bg);pointer-events:none}
+
+  /* ---------- 图例 / 工具栏 / 全国小图 ---------- */
+  #legend{
+    position:absolute;left:14px;top:14px;background:color-mix(in srgb,var(--panel) 92%,transparent);
+    border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:11.5px;color:var(--muted);
+    box-shadow:var(--shadow);backdrop-filter:blur(6px);line-height:1.8;max-width:230px;
+  }
+  #legend b{color:var(--ink)}
+  #tools{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
+  #tools button{
+    width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);cursor:pointer;font-size:15px;line-height:1;box-shadow:var(--shadow);
+  }
+  #inset{
+    position:absolute;left:14px;bottom:14px;width:236px;background:color-mix(in srgb,var(--panel) 94%,transparent);
+    border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;
+  }
+  #inset .cap{font-size:10.5px;color:var(--muted);padding:5px 9px;border-top:1px solid var(--line)}
+
+  /* ---------- 详情面板 ---------- */
+  #panel{
+    position:fixed;right:0;top:0;bottom:0;width:390px;z-index:18;
+    background:var(--panel);border-left:1px solid var(--line);
+    overflow-y:auto;padding:20px 20px 40px;
+    transform:translateX(100%);transition:transform .22s ease;
+  }
+  #panel.open{transform:translateX(0)}
+  #panel .close{position:absolute;right:0;top:0}
+  #panel h2{font-size:19px;margin:0 0 4px;line-height:1.35}
+  #panel .tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 14px}
+  #panel .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+  #panel p{margin:0 0 12px;font-size:14.5px;line-height:1.9}
+  #panel h3{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:18px 0 8px;font-weight:600}
+  #panel ul{margin:0 0 12px;padding-left:18px;font-size:13.8px;line-height:1.9}
+  .kv{display:grid;grid-template-columns:66px 1fr;gap:8px;font-size:13.8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .kv .k{color:var(--muted)}
+  .gal{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .gal img{width:100%;height:104px;object-fit:cover;border-radius:8px;display:block;background:var(--line);cursor:zoom-in}
+  #panel ul.notes li{font-size:13.5px;line-height:1.85;margin-bottom:6px}
+  #panel .stay{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:10px;background:color-mix(in srgb,var(--accent) 4%,transparent)}
+  #panel .sname{font-size:14px;font-weight:600;line-height:1.5}
+  #panel .sprice{display:block;font-size:12px;color:var(--accent);font-weight:600;margin-top:3px;line-height:1.5}
+  #panel .stags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+  #panel .stags i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+  #panel .snote{font-size:12.8px;line-height:1.8;color:var(--ink)}
+  #panel .ssrc{font-size:11px;color:var(--muted);margin-top:5px}
+  #panel .triptip{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);line-height:1.8}
+  #lightbox{position:fixed;inset:0;z-index:9999;background:rgba(8,8,10,.96);
+    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #lightbox[hidden]{display:none}
+  #lightbox img{width:100%;height:100%;object-fit:contain;transform-origin:center center;
+    transition:transform .12s ease-out;cursor:zoom-in;user-select:none;padding:28px}
+  #lightbox img.zoom{cursor:zoom-out}
+  #lbClose,#lbPrev,#lbNext{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;
+    border-radius:50%;width:40px;height:40px;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+  #lbClose{right:18px;top:18px}
+  #lbPrev{left:18px;top:50%;transform:translateY(-50%)}
+  #lbNext{right:18px;top:50%;transform:translateY(-50%)}
+  #lbClose:hover,#lbPrev:hover,#lbNext:hover{background:rgba(255,255,255,.28)}
+  #lbHint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:rgba(255,255,255,.65);
+    font-size:12px;letter-spacing:.03em;pointer-events:none}
+  .gal .empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:8px;padding:16px;font-size:12px;color:var(--muted);line-height:1.7;text-align:center}
+
+  /* ---------- 交通抽屉 ---------- */
+  #tr{
+    position:fixed;left:0;right:0;bottom:0;height:64vh;background:var(--panel);
+    border-top:1px solid var(--line);box-shadow:0 -12px 40px rgba(0,0,0,.14);
+    transform:translateY(100%);transition:transform .24s ease;z-index:20;
+    display:flex;flex-direction:column;
+  }
+  #tr.open{transform:none}
+  #tr .head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  #tr .head h3{margin:0;font-size:15px}
+  #tr .head .sp{flex:1}
+  #tr .body{flex:1;overflow-y:auto;padding:16px 18px 28px}
+  .plan{border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:11px}
+  .plan .row1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .plan .ttl{font-size:14px;font-weight:600}
+  .plan .lvl{font-size:11px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+  .plan .meta{font-size:12px;color:var(--muted);margin:6px 0 8px}
+  .plan ol{margin:0;padding-left:18px;font-size:12.5px;line-height:1.9}
+  .plan .tip{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .links a{font-size:12.5px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
+  .hint{font-size:12px;color:var(--muted);line-height:1.8;background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:9px;padding:10px 13px;margin-bottom:12px}
+  .tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .tbar .small{padding:6px 12px;font-size:12.5px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-family:inherit}
+  .tbar .small:hover{border-color:var(--accent);color:var(--accent)}
+  .sec{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:18px 0 8px;font-weight:600}
+  .plan.mine{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+  .plan .facts{display:flex;gap:8px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+  .plan .facts button{padding:5px 14px;font-size:12px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:inherit}
+  .plan .facts button:hover{color:var(--accent);border-color:var(--accent)}
+  .plan .facts button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tform{border:1px solid var(--accent);border-radius:11px;padding:14px 16px;margin:6px 0 16px;background:color-mix(in srgb,var(--accent) 4%,transparent)}
+  .tform .fttl{font-size:13px;font-weight:600;margin-bottom:10px}
+  .frow{display:grid;grid-template-columns:66px 1fr;gap:10px;align-items:center;margin-bottom:8px}
+  .frow label{font-size:12.5px;color:var(--muted)}
+  .frow input,.frow select,.frow textarea{
+    width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;
+    background:var(--panel);color:var(--ink);font-family:inherit;font-size:13px;resize:vertical
+  }
+  @media (max-width:1100px){
+    #side{width:240px;flex-basis:240px}
+  }
+  @media (max-width:820px){
+    #app{display:block}
+    #side{
+      position:fixed;left:0;top:0;bottom:0;z-index:25;width:272px;flex:none;
+      transform:translateX(-100%);transition:transform .22s ease;box-shadow:var(--shadow);
+    }
+    #side.open{transform:none}
+    #stage{position:fixed;inset:0}
+    #menuBtn{display:flex}
+    #legend{left:62px}
+    #panel{position:fixed;left:0;right:0;top:0;bottom:0;width:auto;flex:none;z-index:30;
+      transform:translateX(100%);margin:0;border-left:0}
+    #panel.open{transform:none}
+    #inset{width:170px;bottom:10px;left:10px}
+    #tr{height:76vh}
+  }
+</style>
+</head>
+<body data-theme="grass">
+<div id="app">
+
+  <aside id="side">
+    <h1>旅行地图</h1>
+    <div class="sub" id="subtitle">呼伦贝尔 · 阿尔山</div>
+
+    <div class="grp">
+      <div class="t">区域</div>
+      <select id="regionSel"></select>
+    </div>
+
+    <div class="grp">
+      <div class="t">找点位</div>
+      <input type="text" id="q" placeholder="搜名称或标签，如 湿地 / 日落">
+      <div class="chips" id="chips"></div>
+      <div class="plist" id="plist"></div>
+    </div>
+
+    <div class="grp">
+      <div class="t">图层</div>
+      <label class="layer"><input type="checkbox" id="lyAdmin" checked> 行政区划</label>
+      <label class="layer"><input type="checkbox" id="lyLabel" checked> 地名标注</label>
+      <label class="layer"><input type="checkbox" id="lyPoi" checked> 景点点位</label>
+      <label class="layer"><input type="checkbox" id="lyRoute" checked> 推荐路线</label>
+      <label class="layer"><input type="checkbox" id="lyDist"> 路线里程</label>
+      <label class="layer"><input type="checkbox" id="lyHub" checked> 交通枢纽 / 干线</label>
+    </div>
+
+    <div class="grp">
+      <div style="font-size:12.5px;margin-bottom:6px">底图</div>
+      <div class="seg" id="tileSeg">
+        <button data-t="off" class="on">关</button>
+        <button data-t="ter">地形</button>
+        <button data-t="sat">卫星</button>
+        <button data-t="satlab">卫星+注记</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6">
+        天地图（WGS-84，与点位对齐）· 地形是晕渲底图，看山势<br>需要联网
+      </div>
+    </div>
+
+    <div class="grp">
+      <label style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px">
+        <span>地图字号</span><b id="fsV" style="color:var(--accent)">125%</b>
+      </label>
+      <input type="range" id="fs" min="80" max="200" value="125" step="5" style="width:100%">
+    </div>
+
+    <div class="grp">
+      <button class="btn" id="measureBtn">📏 测距：点两个点</button>
+      <div class="hint" id="measureOut" style="margin-top:6px"></div>
+    </div>
+
+    <div class="grp">
+      <div class="t">点位类型</div>
+      <div class="tlegend" id="typeLegend"><span><b style="background:#2f8f6b"></b>城镇</span><span><b style="background:#7aa93c"></b>草原</span><span><b style="background:#3fa08f"></b>湿地</span><span><b style="background:#2b7fd4"></b>湖泊</span><span><b style="background:#2e6b4f"></b>山林</span><span><b style="background:#8a5cf5"></b>村落</span><span><b style="background:#c0562f"></b>人文</span><span><b style="background:#8c6d31"></b>纪念地</span><span><b style="background:#b0457a"></b>口岸</span><span><b style="background:#4a4a4a"></b>车站</span><span><b style="background:#4d9fd0"></b>冰雪</span></div>
+    </div>
+
+    <div class="grp">
+      <div class="t">推荐路线</div>
+      <div id="routeList"></div>
+    </div>
+
+    <div class="grp">
+      <div class="t">地图风格</div>
+      <div class="seg" id="themeSeg">
+        <button data-th="grass" class="on">草原</button>
+        <button data-th="ink">线稿</button>
+        <button data-th="night">夜间</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <button class="btn primary" id="trBtn">交通 · 怎么去</button>
+    </div>
+
+    <div class="foot">
+      边界数据：阿里 DataV.GeoAtlas（公开行政区划）。<br>
+      票价与时间为 2025 年公开资料整理，<b>仅供参考</b>，出行前以官方为准。<br>
+      点位照片：把图片放进 <code>assets/&lt;点位id&gt;/1.jpg</code> 即可自动显示。<br>
+      乌兰布统完整攻略：<a href="乌兰布统/乌兰布统·冬季带娃5日攻略.html" target="_blank">冬季带娃 5 日</a><br>
+      长白山完整攻略：<a href="长白山/长白山·冬季4日攻略.html" target="_blank">冬季 4 日</a><br>
+      南昌情侣攻略：<a href="南昌/南昌·情侣2日攻略.html" target="_blank">2 日夜景线</a><br>
+      浙西皖南古村：<a href="浙西皖南/浙西皖南·古村环线.md" target="_blank">点位清单</a><br>
+      张家界攻略：<a href="张家界/张家界·峰林3日攻略.html" target="_blank">峰林 3 日</a>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <div id="leaf"></div>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg">
+      <g id="world">
+        <g id="gTile"></g>
+        <g id="gCtx"></g>
+        <g id="gDist"></g>
+        <g id="gLabels"></g>
+        <g id="gHub"></g>
+        <g id="gRoute"></g>
+        <g id="gPoi"></g>
+        <g id="gMeasure"></g>
+      </g>
+    </svg>
+
+    <button id="menuBtn" title="菜单">☰</button>
+
+    <div id="tileAttrib">底图 © 天地图</div>
+    <div id="legend">
+      <div><b id="lgTitle">呼伦贝尔</b></div>
+      <div id="lgText">点圆点看详情 · 放大后显示名称</div>
+    </div>
+
+    <div id="tools">
+      <button id="zin" title="放大">+</button>
+      <button id="zout" title="缩小">−</button>
+      <button id="zreset" title="复位">⌂</button>
+    </div>
+
+    <div id="inset">
+      <svg id="chinaMap" viewBox="0 0 240 170"></svg>
+      <div class="cap">中国 · 红点为该区域</div>
+    </div>
+  </main>
+
+  <div id="lightbox" hidden>
+    <button id="lbClose" title="关闭">×</button>
+    <button id="lbPrev" title="上一张">‹</button>
+    <button id="lbNext" title="下一张">›</button>
+    <img id="lbImg" alt="">
+    <div id="lbHint">滚轮缩放 · ← → 切换 · Esc 关闭</div>
+  </div>
+  <section id="panel"></section>
+</div>
+
+<div id="tr">
+  <div class="head">
+    <h3>交通 · 怎么去</h3>
+    <span class="sp"></span>
+    <button class="btn" style="width:auto;padding:6px 14px" id="trClose">关闭</button>
+  </div>
+  <div class="body" id="trBody"></div>
+</div>
+
+<script src="data/geo.js"></script>
+<script src="data/pois.js"></script>
+<script src="data/pois-wlb.js"></script>
+<script src="data/pois-cbs.js"></script>
+<script src="data/pois-nc.js"></script>
+<script src="data/pois-zj.js"></script>
+<script src="data/pois-zj-nature.js"></script>
+<script src="data/pois-zjj.js"></script>
+<script src="data/regions.js"></script>
+<script src="data/plan.js"></script>
+<script src="data/plan-wlb.js"></script>
+<script src="data/plan-cbs.js"></script>
+<script src="data/plan-nc.js"></script>
+<script src="data/plan-zj.js"></script>
+<script src="data/plan-zjj.js"></script>
+<script src="data/hubs.js"></script>
+<script src="data/hubs-wlb.js"></script>
+<script src="data/hubs-cbs.js"></script>
+<script src="data/hubs-nc.js"></script>
+<script src="data/hubs-zj.js"></script>
+<script src="data/hubs-zjj.js"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="data/china-hubs.js"></script>
+<script src="data/notes.js"></script>
+<script src="data/notes-wlb.js"></script>
+<script src="data/notes-cbs.js"></script>
+<script src="data/notes-nc.js"></script>
+<script src="data/notes-zj.js"></script>
+<script src="data/notes-zjj.js"></script>
+<script src="data/notes-xhs.js"></script>
+<script src="data/notes-pdf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
