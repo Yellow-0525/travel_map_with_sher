@@ -1,3 +1,40 @@
+# 旅行地图 · Travel Map
+
+一个纯静态的交互式旅行地图，HTML + SVG 手绘，无需后端、无需构建即可打开。
+
+## 在线预览
+
+启用 GitHub Pages 后访问：**https://yellow-0525.github.io/travel_map_with_sher/**
+
+首次需要在仓库 Settings → Pages → Source 选 **Deploy from a branch**，
+Branch 选 **main**、目录选 **/docs**，保存后等 1 分钟。
+
+## 本地打开
+
+- **看成品**：下载 `docs/index.html`，双击即可（单文件，图片全部内嵌，约 11 MB）
+- **改内容**：双击根目录 `index.html`（开发版，读 data/ 和 app.js）；改完跑 `python build.py`
+  重新生成 `dist/`，再把 `dist/呼伦贝尔旅行地图.html` 复制成 `docs/index.html`
+
+## 包含的区域
+
+呼伦贝尔 · 阿尔山 / 乌兰布统 · 塞罕坝 / 长白山 / 南昌 / 浙西皖南 / 全国交通态势
+
+## 目录结构
+
+```
+index.html          开发版入口
+app.js              地图主逻辑（投影、点位、路线、测距、灯箱、底图）
+data/               各区域数据：边界、点位、路线、交通、攻略补充
+assets/             实景照片与类型示意图
+vendor/leaflet.js   本地化的 Leaflet（底图用，不依赖 CDN）
+build.py            打包成单文件交付版
+docs/index.html     构建产物，GitHub Pages 从这里发布
+```
+
+---
+
+# 开发日志
+
 # 旅行地图 · 呼伦贝尔 / 阿尔山
 
 双击 `index.html` 就能用，不需要装环境、不需要起服务器（数据已内联成 JS，`file://` 直接可跑）。
