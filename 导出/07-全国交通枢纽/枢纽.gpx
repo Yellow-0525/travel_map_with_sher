@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="travel-map" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>全国交通枢纽</name></metadata>
+<wpt lat="39.900000" lon="116.410000"><name>北京</name><desc>北京</desc></wpt>
+<wpt lat="31.230000" lon="121.470000"><name>上海</name><desc>上海</desc></wpt>
+<wpt lat="23.130000" lon="113.260000"><name>广州</name><desc>广州</desc></wpt>
+<wpt lat="22.550000" lon="114.060000"><name>深圳</name><desc>深圳</desc></wpt>
+<wpt lat="30.660000" lon="104.070000"><name>成都</name><desc>成都</desc></wpt>
+<wpt lat="29.560000" lon="106.550000"><name>重庆</name><desc>重庆</desc></wpt>
+<wpt lat="34.340000" lon="108.940000"><name>西安</name><desc>西安</desc></wpt>
+<wpt lat="30.590000" lon="114.310000"><name>武汉</name><desc>武汉</desc></wpt>
+<wpt lat="28.190000" lon="113.000000"><name>长沙</name><desc>长沙</desc></wpt>
+<wpt lat="30.270000" lon="120.160000"><name>杭州</name><desc>杭州</desc></wpt>
+<wpt lat="32.060000" lon="118.800000"><name>南京</name><desc>南京</desc></wpt>
+<wpt lat="34.750000" lon="113.630000"><name>郑州</name><desc>郑州</desc></wpt>
+<wpt lat="39.130000" lon="117.200000"><name>天津</name><desc>天津</desc></wpt>
+<wpt lat="36.070000" lon="120.380000"><name>青岛</name><desc>青岛</desc></wpt>
+<wpt lat="38.910000" lon="121.620000"><name>大连</name><desc>大连</desc></wpt>
+<wpt lat="41.800000" lon="123.430000"><name>沈阳</name><desc>沈阳</desc></wpt>
+<wpt lat="43.880000" lon="125.320000"><name>长春</name><desc>长春</desc></wpt>
+<wpt lat="45.800000" lon="126.530000"><name>哈尔滨</name><desc>哈尔滨</desc></wpt>
+<wpt lat="40.840000" lon="111.750000"><name>呼和浩特</name><desc>呼和浩特</desc></wpt>
+<wpt lat="37.870000" lon="112.550000"><name>太原</name><desc>太原</desc></wpt>
+<wpt lat="38.040000" lon="114.510000"><name>石家庄</name><desc>石家庄</desc></wpt>
+<wpt lat="36.060000" lon="103.830000"><name>兰州</name><desc>兰州</desc></wpt>
+<wpt lat="36.620000" lon="101.780000"><name>西宁</name><desc>西宁</desc></wpt>
+<wpt lat="38.470000" lon="106.280000"><name>银川</name><desc>银川</desc></wpt>
+<wpt lat="43.830000" lon="87.620000"><name>乌鲁木齐</name><desc>乌鲁木齐</desc></wpt>
+<wpt lat="29.650000" lon="91.130000"><name>拉萨</name><desc>拉萨</desc></wpt>
+<wpt lat="24.880000" lon="102.830000"><name>昆明</name><desc>昆明</desc></wpt>
+<wpt lat="26.580000" lon="106.710000"><name>贵阳</name><desc>贵阳</desc></wpt>
+<wpt lat="24.480000" lon="118.090000"><name>厦门</name><desc>厦门</desc></wpt>
+<wpt lat="26.080000" lon="119.300000"><name>福州</name><desc>福州</desc></wpt>
+<wpt lat="28.680000" lon="115.890000"><name>南昌</name><desc>南昌</desc></wpt>
+<wpt lat="31.860000" lon="117.280000"><name>合肥</name><desc>合肥</desc></wpt>
+<wpt lat="22.820000" lon="108.370000"><name>南宁</name><desc>南宁</desc></wpt>
+<wpt lat="18.250000" lon="109.510000"><name>三亚</name><desc>三亚</desc></wpt>
+<wpt lat="49.200000" lon="119.820000"><name>海拉尔</name><desc>呼伦贝尔</desc></wpt>
+<wpt lat="49.570000" lon="117.300000"><name>满洲里</name><desc>呼伦贝尔</desc></wpt>
+<wpt lat="47.310000" lon="119.720000"><name>阿尔山</name><desc>兴安盟</desc></wpt>
+<wpt lat="46.150000" lon="122.050000"><name>乌兰浩特</name><desc>兴安盟</desc></wpt>
+<wpt lat="42.160000" lon="118.900000"><name>赤峰</name><desc>赤峰</desc></wpt>
+<wpt lat="43.930000" lon="116.050000"><name>锡林浩特</name><desc>锡林郭勒</desc></wpt>
+</gpx>

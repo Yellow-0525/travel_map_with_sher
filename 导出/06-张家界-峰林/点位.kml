@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>张家界 · 峰林</name>
+<Folder><name>点位</name>
+<Placemark><name>张家界市区（永定）</name><description><![CDATA[张家界的老城区，火车站、高铁站、机场都在这一带。去天门山走路就能到，去武陵源要再开 40 分钟——住这儿方便赶车，住武陵源方便进山。<br/>门票：—<br/>建议：住 1–2 晚]]></description><Point><coordinates>110.479000,29.117000,0</coordinates></Point></Placemark>
+<Placemark><name>武陵源核心景区</name><description><![CDATA[张家界的本体：三千多座石英砂岩峰林，世界自然遗产。一张票 4 天有效，含景区环保车，袁家界、天子山、金鞭溪、杨家界都在里面。<br/>门票：参考 228 元（4 日有效，含环保车；索道/电梯另计）<br/>建议：2–3 天]]></description><Point><coordinates>110.439000,29.353000,0</coordinates></Point></Placemark>
+<Placemark><name>袁家界</name><description><![CDATA[《阿凡达》悬浮山的原型——南天一柱就立在这儿。百龙电梯直上，出电梯就是迷魂台、天下第一桥，是整片景区最集中的观景带。<br/>门票：含在大门票内（百龙电梯单程参考 72 元）<br/>建议：2–3 小时]]></description><Point><coordinates>110.435500,29.350100,0</coordinates></Point></Placemark>
+<Placemark><name>天子山</name><description><![CDATA[武陵源北侧的高台，视野比袁家界更开阔，御笔峰、仙女散花都在这儿。看日出云海首选，住在山上或赶早班车才来得及。<br/>门票：含在大门票内（索道另计）<br/>建议：2–3 小时]]></description><Point><coordinates>110.494800,29.394100,0</coordinates></Point></Placemark>
+<Placemark><name>金鞭溪</name><description><![CDATA[一条 7.5 公里的溪谷步道，两岸是峰林和原始林，全程平路、有树荫。是张家界最轻松的一段，带老人小孩就走这里。<br/>门票：含在大门票内<br/>建议：2–3 小时]]></description><Point><coordinates>110.438900,29.333900,0</coordinates></Point></Placemark>
+<Placemark><name>黄石寨</name><description><![CDATA[一个独立的山头，环线一圈全是观景台，「不上黄石寨，枉到张家界」是它的老口号。索道上下，走环线 1.5 小时。<br/>门票：含在大门票内（索道另计）<br/>建议：1.5–2 小时]]></description><Point><coordinates>110.425600,29.332700,0</coordinates></Point></Placemark>
+<Placemark><name>杨家界</name><description><![CDATA[武陵源西侧最险的一片，乌龙寨、天波府要手脚并用爬上去，路窄到只容一人。风景不输袁家界，人却少一半。<br/>门票：含在大门票内（索道另计）<br/>建议：2–3 小时]]></description><Point><coordinates>110.391600,29.356100,0</coordinates></Point></Placemark>
+<Placemark><name>十里画廊</name><description><![CDATA[一段 5 公里的峡谷，两边峰林像画卷，可以坐小火车也可以走路。是武陵源最省力的一段，适合收尾。<br/>门票：含在大门票内（小火车另计）<br/>建议：1–1.5 小时]]></description><Point><coordinates>110.482800,29.367000,0</coordinates></Point></Placemark>
+<Placemark><name>宝峰湖</name><description><![CDATA[山顶上的一个湖，四周是峰壁，坐船绕一圈，船上有土家阿妹唱山歌。是武陵源里少有的「水景」，节奏很慢。<br/>门票：参考 96 元（含游船）<br/>建议：1.5–2 小时]]></description><Point><coordinates>110.546900,29.325800,0</coordinates></Point></Placemark>
+<Placemark><name>黄龙洞</name><description><![CDATA[大型喀斯特溶洞，洞里有地下河和一根 19.2 米高的「定海神针」，还投了保。夏天进去 18℃，是雨天和酷暑的备选。<br/>门票：参考 100 元<br/>建议：1.5–2 小时]]></description><Point><coordinates>110.614700,29.368000,0</coordinates></Point></Placemark>
+<Placemark><name>张家界大峡谷 · 玻璃桥</name><description><![CDATA[横跨峡谷的透明玻璃桥，长 430 米、高 300 米，走上去能看见脚下的谷底。桥和峡谷景区是一张票，走完桥还能下到谷底看溪。<br/>门票：参考 138 元（含玻璃桥；其他项目另计）<br/>建议：半天]]></description><Point><coordinates>110.698000,29.399000,0</coordinates></Point></Placemark>
+<Placemark><name>天门山</name><description><![CDATA[市区南边的一座孤峰，索道直接从市区坐到山顶，全长 7.4 公里。山顶有鬼谷栈道、玻璃栈道，下山走 99 道弯的通天大道，天门洞就在中间。<br/>门票：参考 258–278 元（含索道，线路分 A/B/C）<br/>建议：半天（4–5 小时）]]></description><Point><coordinates>110.478900,29.049900,0</coordinates></Point></Placemark>
+<Placemark><name>土司城（土家风情园）</name><description><![CDATA[市区里的土家族建筑群，九重天吊脚楼是主体，还有摆手堂、土家歌舞。下雨天上不了山时，这是最省事的替代。<br/>门票：参考 98 元<br/>建议：1–1.5 小时]]></description><Point><coordinates>110.472000,29.132000,0</coordinates></Point></Placemark>
+<Placemark><name>溪布街（武陵源镇）</name><description><![CDATA[武陵源镇上的步行街，客栈、饭馆、特产店都在这条街和周边。进山前后住这儿最方便，晚上有夜市和小吃。<br/>门票：免费<br/>建议：1–2 小时]]></description><Point><coordinates>110.552500,29.347200,0</coordinates></Point></Placemark>
+<Placemark><name>茅岩河</name><description><![CDATA[市区西边的峡谷河流，夏天漂流，两岸是峭壁和土家村寨。名气不如核心景区，胜在人少、凉快。<br/>门票：参考 168 元（漂流）<br/>建议：半天]]></description><Point><coordinates>110.267500,29.117700,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>路线</name>
+<Placemark><name>经典 3 日 · 森林公园进</name><LineString><tessellate>1</tessellate><coordinates>110.479000,29.117000,0 110.478900,29.049900,0 110.439000,29.353000,0 110.438900,29.333900,0 110.435500,29.350100,0 110.494800,29.394100,0 110.482800,29.367000,0 110.552500,29.347200,0</coordinates></LineString></Placemark>
+<Placemark><name>全景 5 日 · 峰林 + 玻璃桥</name><LineString><tessellate>1</tessellate><coordinates>110.479000,29.117000,0 110.478900,29.049900,0 110.472000,29.132000,0 110.439000,29.353000,0 110.438900,29.333900,0 110.425600,29.332700,0 110.435500,29.350100,0 110.391600,29.356100,0 110.494800,29.394100,0 110.482800,29.367000,0 110.546900,29.325800,0 110.614700,29.368000,0 110.698000,29.399000,0</coordinates></LineString></Placemark>
+<Placemark><name>摄影 3 日 · 云海与日出</name><LineString><tessellate>1</tessellate><coordinates>110.494800,29.394100,0 110.391600,29.356100,0 110.435500,29.350100,0 110.425600,29.332700,0 110.552500,29.347200,0</coordinates></LineString></Placemark>
+</Folder>
+</Document>
+</kml>

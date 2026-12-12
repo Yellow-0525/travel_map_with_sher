@@ -8,3 +8,4 @@ _*.txt
 *.tmp
 .DS_Store
 Thumbs.db
+导出-*.zip

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="travel-map" xmlns="http://www.topografix.com/GPX/1/1">
+<trk><name>阿尔山深度 4 日</name><trkseg>
+<trkpt lat="47.180000" lon="119.940000"><name>阿尔山火车站</name></trkpt>
+<trkpt lat="47.250000" lon="119.900000"><name>不冻河</name></trkpt>
+<trkpt lat="47.350000" lon="119.950000"><name>阿尔山国家森林公园</name></trkpt>
+<trkpt lat="47.330000" lon="119.930000"><name>阿尔山天池</name></trkpt>
+<trkpt lat="47.450000" lon="120.050000"><name>驼峰岭天池</name></trkpt>
+<trkpt lat="47.400000" lon="120.020000"><name>杜鹃湖</name></trkpt>
+<trkpt lat="47.550000" lon="121.050000"><name>柴河月亮小镇</name></trkpt>
+<trkpt lat="47.450000" lon="119.550000"><name>七仙湖草原</name></trkpt>
+</trkseg></trk></gpx>
